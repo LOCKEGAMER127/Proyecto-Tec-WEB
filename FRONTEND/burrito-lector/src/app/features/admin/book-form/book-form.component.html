@@ -1,0 +1,113 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-header__title">{{ pageTitle }}</h1>
+    <p class="page-header__subtitle">
+      {{ isEdit() ? 'Modifica los datos del libro.' : 'Completa los datos para agregar un nuevo título al catálogo.' }}
+    </p>
+  </div>
+  <a routerLink="/admin/libros" class="btn btn--ghost">
+    <i class="fa-solid fa-arrow-left"></i> Volver
+  </a>
+</div>
+
+@if (loadingBook()) {
+  <div class="loading-row"><div class="spinner"></div></div>
+} @else {
+  <div class="book-form-layout">
+    <div class="card card--padded" style="max-width:42rem">
+
+      @if (errorMessage()) {
+        <div class="alert-banner alert-banner--error">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label class="field__label" for="title">Título <span style="color:var(--color-danger)">*</span></label>
+          <input id="title" type="text" class="input" [class.is-invalid]="f.title.invalid && f.title.touched" formControlName="title" placeholder="Ej: Cien años de soledad" />
+          @if (f.title.invalid && f.title.touched) {
+            <span class="field__error"><i class="fa-solid fa-circle-exclamation"></i> El título es obligatorio.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="authors">Autor(es) <span style="color:var(--color-danger)">*</span></label>
+          <input id="authors" type="text" class="input" [class.is-invalid]="f.authors.invalid && f.authors.touched" formControlName="authors" placeholder="Ej: Gabriel García Márquez, Julio Cortázar" />
+          <span class="field__hint">Separa varios autores con comas.</span>
+          @if (f.authors.invalid && f.authors.touched) {
+            <span class="field__error"><i class="fa-solid fa-circle-exclamation"></i> Ingresa al menos un autor.</span>
+          }
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="field">
+            <label class="field__label" for="editorial">Editorial <span style="color:var(--color-danger)">*</span></label>
+            <input id="editorial" type="text" class="input" [class.is-invalid]="f.editorial.invalid && f.editorial.touched" formControlName="editorial" placeholder="Ej: Alfaguara" />
+            @if (f.editorial.invalid && f.editorial.touched) {
+              <span class="field__error"><i class="fa-solid fa-circle-exclamation"></i> Campo obligatorio.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="genre">Género <span style="color:var(--color-danger)">*</span></label>
+            <input id="genre" type="text" class="input" [class.is-invalid]="f.genre.invalid && f.genre.touched" formControlName="genre" placeholder="Ej: Novela, Ciencia ficción" />
+            @if (f.genre.invalid && f.genre.touched) {
+              <span class="field__error"><i class="fa-solid fa-circle-exclamation"></i> Campo obligatorio.</span>
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="synopsis">Sinopsis <span style="color:var(--color-danger)">*</span></label>
+          <textarea id="synopsis" class="textarea" [class.is-invalid]="f.synopsis.invalid && f.synopsis.touched" formControlName="synopsis" rows="5" placeholder="Describe brevemente el libro…"></textarea>
+          @if (f.synopsis.invalid && f.synopsis.touched) {
+            <span class="field__error"><i class="fa-solid fa-circle-exclamation"></i> La sinopsis necesita al menos 10 caracteres.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label">Portada (imagen)</label>
+          <div class="image-picker">
+            <div class="image-picker__preview">
+              @if (previewUrl()) {
+                <img [src]="previewUrl()!" alt="Vista previa de portada" />
+              } @else {
+                <i class="fa-solid fa-image"></i>
+              }
+            </div>
+            <div class="image-picker__body">
+              <label class="btn btn--ghost btn--sm" style="cursor:pointer">
+                <i class="fa-solid fa-upload"></i>
+                {{ previewUrl() ? 'Cambiar imagen' : 'Seleccionar imagen' }}
+                <input type="file" accept="image/*" style="display:none" (change)="onImageChange($event)" />
+              </label>
+              @if (selectedImage()) {
+                <p class="image-picker__filename">{{ selectedImage()!.name }}</p>
+                <button type="button" class="btn btn--link btn--sm" (click)="clearImage()">
+                  <i class="fa-solid fa-trash"></i> Quitar
+                </button>
+              } @else {
+                <p class="image-picker__filename">Se mostrará como portada en la galería del lector.</p>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:0.75rem;justify-content:flex-end;margin-top:0.5rem">
+          <a routerLink="/admin/libros" class="btn btn--ghost">Cancelar</a>
+          <button type="submit" class="btn btn--primary" [disabled]="loading()">
+            @if (loading()) {
+              <i class="fa-solid fa-circle-notch fa-spin"></i>
+              {{ isEdit() ? 'Guardando…' : 'Agregando…' }}
+            } @else {
+              <i class="fa-solid fa-check"></i>
+              {{ isEdit() ? 'Guardar cambios' : 'Agregar libro' }}
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

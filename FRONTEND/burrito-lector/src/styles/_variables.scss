@@ -1,0 +1,50 @@
+:root {
+  /* ===== Color: paleta cálida "papel + burrito" =====
+     Inspirada en la estructura de la plantilla (cards, sombras suaves,
+     radios redondeados) pero con un acento propio en vez del azul genérico
+     de un admin SaaS — terracota (el "burrito") sobre papel crema. */
+  --color-bg: #FBF4E9;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F6ECDC;
+
+  --color-ink: #2A2118;
+  --color-ink-soft: #786753;
+  --color-ink-faint: #A6927A;
+
+  --color-primary: #C9622B;
+  --color-primary-dark: #A14B1F;
+  --color-primary-light: #F3DCC9;
+  --color-primary-surface: #FBE9DA;
+
+  --color-secondary: #5B7B5A;
+  --color-secondary-dark: #3E5A3D;
+  --color-secondary-light: #E1EBDD;
+
+  --color-accent: #E0A33E;
+
+  --color-danger: #C0432F;
+  --color-danger-light: #F6DCD6;
+
+  --color-border: #EBDFC9;
+  --color-border-strong: #D8C7A8;
+
+  --color-shadow: 28, 20, 10;
+
+  /* ===== Tipografía =====
+     Fraunces (serif con personalidad, ideal para títulos "de libro")
+     + Plus Jakarta Sans (sans limpia para UI/datos). */
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+
+  /* ===== Forma ===== */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.85rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(var(--color-shadow), 0.06);
+  --shadow-md: 0 10px 30px rgba(var(--color-shadow), 0.09);
+  --shadow-lg: 0 20px 50px rgba(var(--color-shadow), 0.16);
+
+  --header-height: 4.5rem;
+}

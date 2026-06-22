@@ -1,0 +1,46 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-header__title">Dashboard</h1>
+    <p class="page-header__subtitle">Resumen general de la plataforma.</p>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="loading-row"><div class="spinner"></div></div>
+} @else if (stats() !== null) {
+  <div class="stats-grid">
+    <div class="card stat-card">
+      <div class="stat-card__icon">
+        <i class="fa-solid fa-users"></i>
+      </div>
+      <div>
+        <div class="stat-card__value">{{ stats()!.totalReaders }}</div>
+        <div class="stat-card__label">Lectores registrados</div>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-card__icon stat-card__icon--secondary">
+        <i class="fa-solid fa-books"></i>
+      </div>
+      <div>
+        <div class="stat-card__value">{{ stats()!.totalBooks }}</div>
+        <div class="stat-card__label">Libros disponibles</div>
+      </div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-card__icon stat-card__icon--accent">
+        <i class="fa-solid fa-star"></i>
+      </div>
+      <div>
+        <div class="stat-card__value">
+          {{ stats()!.averageRating !== null ? (stats()!.averageRating! | number:'1.1-1') : '—' }}
+        </div>
+        <div class="stat-card__label">Rating global promedio</div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <p style="color:var(--color-ink-soft)">No hay datos disponibles aún.</p>
+}

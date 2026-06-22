@@ -1,0 +1,35 @@
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+
+  &__star {
+    background: none;
+    border: none;
+    padding: 0.1rem;
+    cursor: pointer;
+    color: var(--color-border-strong);
+    line-height: 1;
+    transition: transform 0.1s ease, color 0.15s ease;
+
+    &--filled {
+      color: var(--color-accent);
+    }
+
+    &:not(:disabled):hover {
+      transform: scale(1.12);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  &--sm .star-rating__star { font-size: 0.78rem; }
+  &--md .star-rating__star { font-size: 1.05rem; }
+  &--lg .star-rating__star { font-size: 1.5rem; }
+
+  &--readonly {
+    pointer-events: none;
+  }
+}

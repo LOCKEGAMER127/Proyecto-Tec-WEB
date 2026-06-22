@@ -1,0 +1,109 @@
+<div class="affinity-header">
+  <h2 class="page-header__title" style="margin-bottom:0.3rem">Tu afinidad lectora</h2>
+  <p style="color:var(--color-ink-soft);font-size:0.92rem;margin-bottom:1.5rem">
+    Libros que coinciden con tu género, autores y temáticas favoritas — basados en lo que calificaste con ★4 o más.
+  </p>
+</div>
+
+@if (loading()) {
+  <div class="loading-row"><div class="spinner"></div></div>
+} @else if (!hasRatedAny()) {
+  <app-empty-state
+    icon="fa-wand-sparkles"
+    title="Aún no tienes afinidades"
+    message="Califica algunos libros en la Galería (★4 o ★5) y aquí aparecerán títulos parecidos a los que te gustaron."
+  ></app-empty-state>
+} @else if (matches().length === 0) {
+  <app-empty-state
+    icon="fa-magnifying-glass"
+    title="Sin coincidencias por ahora"
+    message="Ya calificaste libros, pero no encontramos títulos pendientes con género, autor o temática similar. ¡Califica más o espera que se agreguen libros nuevos!"
+  ></app-empty-state>
+} @else {
+  <div class="book-grid">
+    @for (match of matches(); track match.book.id) {
+      <article class="book-card" (click)="openBook(match)" (keyup.enter)="openBook(match)" tabindex="0" role="button" [attr.aria-label]="'Ver ' + match.book.title">
+        <div class="book-card__cover">
+          @if (resolveImage(match.book)) {
+            <img [src]="resolveImage(match.book)" [alt]="match.book.title" loading="lazy" />
+          } @else {
+            <div class="book-card__cover-fallback">
+              <i class="fa-solid fa-book-open"></i>
+              <span>{{ match.book.title }}</span>
+            </div>
+          }
+          <span class="book-card__genre-badge badge">{{ match.book.genre }}</span>
+        </div>
+
+        <div class="book-card__body">
+          <p class="book-card__title">{{ match.book.title }}</p>
+          <p class="book-card__authors">{{ match.book.authors }}</p>
+          <div class="tag-list match-card__score">
+            @for (reason of match.reasons; track reason.type) {
+              <span class="tag">
+                <i class="fa-solid" [class]="reasonIcon(reason.type)"></i>
+                {{ reason.type | titlecase }}
+              </span>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+}
+
+<!-- Modal detalle / calificar -->
+@if (selectedBook(); as sel) {
+  <div class="modal-backdrop" (click)="closeBook()">
+    <div class="modal-card" (click)="$event.stopPropagation()" role="dialog" [attr.aria-label]="sel.book.title" aria-modal="true">
+      <div class="book-detail" style="position:relative">
+        <button type="button" class="modal-card__close" (click)="closeBook()" aria-label="Cerrar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="book-detail__cover">
+          @if (resolveImage(sel.book)) {
+            <img [src]="resolveImage(sel.book)" [alt]="sel.book.title" />
+          } @else {
+            <i class="fa-solid fa-book-open"></i>
+          }
+        </div>
+
+        <div>
+          <h2 class="book-detail__title">{{ sel.book.title }}</h2>
+          <p class="book-detail__authors">{{ sel.book.authors }}</p>
+
+          <div class="book-detail__meta">
+            <span class="badge">{{ sel.book.genre }}</span>
+            <span class="badge badge--neutral">{{ sel.book.editorial }}</span>
+          </div>
+
+          <div class="tag-list" style="margin-bottom:0.85rem">
+            @for (reason of sel.reasons; track reason.type) {
+              <span class="tag" [title]="reason.label">
+                <i class="fa-solid" [class]="reasonIcon(reason.type)"></i>
+                {{ reason.label }}
+              </span>
+            }
+          </div>
+
+          <p class="book-detail__synopsis">{{ sel.book.synopsis }}</p>
+
+          <div class="book-detail__rating-box">
+            <span class="book-detail__rating-label">Calificar este libro</span>
+            <app-star-rating
+              size="lg"
+              [value]="sel.myRating ?? 0"
+              (valueChange)="onRatingChange($event)"
+            ></app-star-rating>
+            @if (sel.myRating !== null) {
+              <p class="book-detail__rating-feedback">
+                <i class="fa-solid fa-circle-check"></i> ¡Calificado!
+              </p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

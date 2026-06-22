@@ -1,0 +1,37 @@
+<div class="reader-shell">
+  <!-- Div 1: Superior izquierdo — marca -->
+  <div class="reader-shell__brand">
+    <span class="brand-icon"><i class="fa-solid fa-book-open-reader"></i></span>
+    Burrito Lector
+  </div>
+
+  <!-- Div 2: Superior derecho — nombre del usuario -->
+  <div class="reader-shell__user">
+    <div class="reader-shell__user-avatar">{{ userInitials() }}</div>
+    <span>{{ user()?.name }}</span>
+  </div>
+
+  <!-- Div 3: Inferior izquierdo — navegación -->
+  <nav class="reader-shell__nav">
+    @for (item of navItems; track item.route) {
+      <a
+        class="reader-shell__nav-link"
+        [routerLink]="item.route"
+        routerLinkActive="is-active"
+      >
+        <i class="fa-solid" [class]="item.icon"></i>
+        {{ item.label }}
+      </a>
+    }
+
+    <button type="button" class="reader-shell__nav-link reader-shell__nav-link--logout" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      Salir
+    </button>
+  </nav>
+
+  <!-- Div 4: Inferior derecho — contenido de la pestaña activa -->
+  <main class="reader-shell__content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

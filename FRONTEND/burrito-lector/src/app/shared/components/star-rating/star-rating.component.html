@@ -1,0 +1,22 @@
+<div
+  class="star-rating"
+  [class.star-rating--readonly]="readonly"
+  [class]="'star-rating--' + size"
+  (mouseleave)="onLeave()"
+  role="img"
+  [attr.aria-label]="'Calificación: ' + value + ' de 5 estrellas'"
+>
+  @for (star of stars; track star) {
+    <button
+      type="button"
+      class="star-rating__star"
+      [class.star-rating__star--filled]="displayValue(star)"
+      [disabled]="readonly"
+      (mouseenter)="onHover(star)"
+      (click)="onSelect(star)"
+      [attr.aria-label]="star + ' estrellas'"
+    >
+      <i class="fa-star" [class.fa-solid]="displayValue(star)" [class.fa-regular]="!displayValue(star)"></i>
+    </button>
+  }
+</div>

@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+
+# Angular
+FRONTEND/node_modules/
+FRONTEND/dist/
+FRONTEND/.angular/
+
+# NestJS
+FRONTEND/**/node_modules/
+BACKEND/**/node_modules/
+BACKEND/dist/
+
+# Logs
+*.log
+
+# Variables de entorno
+.env

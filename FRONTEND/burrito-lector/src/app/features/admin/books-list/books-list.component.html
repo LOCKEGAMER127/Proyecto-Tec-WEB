@@ -1,0 +1,98 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-header__title">Libros</h1>
+    <p class="page-header__subtitle">Catálogo completo de títulos disponibles para lectores.</p>
+  </div>
+  <a routerLink="/admin/libros/agregar" class="btn btn--primary">
+    <i class="fa-solid fa-plus"></i> Agregar libro
+  </a>
+</div>
+
+<div class="toolbar">
+  <div class="search-input">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input
+      type="search"
+      class="input"
+      placeholder="Buscar por título, autor o género…"
+      [value]="search()"
+      (input)="search.set($any($event.target).value)"
+    />
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="loading-row"><div class="spinner"></div></div>
+} @else if (books().length === 0) {
+  <app-empty-state
+    icon="fa-book"
+    title="No hay libros todavía"
+    message="Agrega el primer libro usando el botón de arriba."
+  >
+    <a routerLink="/admin/libros/agregar" class="btn btn--primary btn--sm">
+      <i class="fa-solid fa-plus"></i> Agregar primer libro
+    </a>
+  </app-empty-state>
+} @else {
+  <div class="card">
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Portada</th>
+            <th>Título</th>
+            <th>Autor(es)</th>
+            <th>Género</th>
+            <th>Editorial</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (book of filtered; track book.id) {
+            <tr>
+              <td>
+                @if (resolveImage(book)) {
+                  <img class="data-table__cover" [src]="resolveImage(book)" [alt]="book.title" />
+                } @else {
+                  <div class="data-table__cover-placeholder">
+                    <i class="fa-solid fa-book"></i>
+                  </div>
+                }
+              </td>
+              <td>
+                <div class="data-table__title-cell">
+                  <div>
+                    <div class="data-table__title-text">{{ book.title }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>{{ book.authors }}</td>
+              <td><span class="badge">{{ book.genre }}</span></td>
+              <td>{{ book.editorial }}</td>
+              <td>
+                <div class="data-table__actions">
+                  <button type="button" class="btn btn--ghost btn--sm btn--icon" title="Editar" (click)="editBook(book)">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn--danger btn--sm btn--icon"
+                    title="Eliminar"
+                    [disabled]="deletingId() === book.id"
+                    (click)="deleteBook(book)"
+                  >
+                    @if (deletingId() === book.id) {
+                      <i class="fa-solid fa-circle-notch fa-spin"></i>
+                    } @else {
+                      <i class="fa-solid fa-trash"></i>
+                    }
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

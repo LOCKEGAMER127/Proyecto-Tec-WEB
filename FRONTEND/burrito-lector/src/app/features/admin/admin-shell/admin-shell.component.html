@@ -1,0 +1,51 @@
+<div class="admin-shell">
+  <!-- Sidebar (desktop) -->
+  <aside class="admin-shell__sidebar">
+    <div class="admin-shell__brand">
+      <span class="brand-icon"><i class="fa-solid fa-book-open-reader"></i></span>
+      Burrito Lector
+    </div>
+
+    <nav class="admin-shell__nav">
+      <a class="admin-shell__nav-link" routerLink="/admin/dashboard" routerLinkActive="is-active">
+        <i class="fa-solid fa-gauge"></i> Dashboard
+      </a>
+      <a class="admin-shell__nav-link" routerLink="/admin/libros" routerLinkActive="is-active">
+        <i class="fa-solid fa-books"></i> Libros
+      </a>
+    </nav>
+
+    <button type="button" class="admin-shell__nav-link admin-shell__nav-link--logout" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+    </button>
+  </aside>
+
+  <!-- Main area -->
+  <div class="admin-shell__main">
+    <!-- Topbar -->
+    <header class="admin-shell__topbar">
+      <span class="admin-shell__topbar-title">Panel de administración</span>
+      <div class="admin-shell__topbar-user">
+        <i class="fa-solid fa-user-shield"></i>
+        {{ user()?.name }}
+      </div>
+    </header>
+
+    <!-- Mobile nav strip -->
+    <nav class="admin-shell__mobile-nav">
+      <a class="admin-shell__nav-link" routerLink="/admin/dashboard" routerLinkActive="is-active">
+        <i class="fa-solid fa-gauge"></i> Dashboard
+      </a>
+      <a class="admin-shell__nav-link" routerLink="/admin/libros" routerLinkActive="is-active">
+        <i class="fa-solid fa-books"></i> Libros
+      </a>
+      <button type="button" class="admin-shell__nav-link admin-shell__nav-link--logout" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Salir
+      </button>
+    </nav>
+
+    <main class="admin-shell__content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

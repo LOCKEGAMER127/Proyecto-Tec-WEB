@@ -1,0 +1,117 @@
+<div class="toolbar">
+  <div class="search-input">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input
+      type="search"
+      class="input"
+      placeholder="Buscar por título, autor o género…"
+      [value]="search()"
+      (input)="search.set($any($event.target).value)"
+    />
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="loading-row"><div class="spinner"></div></div>
+} @else if (filtered.length === 0 && catalog().length === 0) {
+  <app-empty-state
+    icon="fa-book"
+    title="El catálogo está vacío"
+    message="Cuando el administrador agregue libros aparecerán aquí."
+  ></app-empty-state>
+} @else if (filtered.length === 0) {
+  <app-empty-state
+    icon="fa-magnifying-glass"
+    title="Sin resultados"
+    message="No encontramos libros que coincidan con tu búsqueda."
+  ></app-empty-state>
+} @else {
+  <div class="book-grid">
+    @for (book of filtered; track book.id) {
+      <article class="book-card" (click)="openBook(book)" (keyup.enter)="openBook(book)" tabindex="0" role="button" [attr.aria-label]="'Ver ' + book.title">
+        <div class="book-card__cover">
+          @if (resolveImage(book)) {
+            <img [src]="resolveImage(book)" [alt]="book.title" loading="lazy" />
+          } @else {
+            <div class="book-card__cover-fallback">
+              <i class="fa-solid fa-book-open"></i>
+              <span>{{ book.title }}</span>
+            </div>
+          }
+          <span class="book-card__genre-badge badge">{{ book.genre }}</span>
+        </div>
+        <div class="book-card__body">
+          <p class="book-card__title">{{ book.title }}</p>
+          <p class="book-card__authors">{{ book.authors }}</p>
+          <div class="book-card__footer">
+            <div class="book-card__average">
+              <i class="fa-solid fa-star" style="color: var(--color-accent)"></i>
+              {{ book.averageRating !== null ? (book.averageRating | number:'1.1-1') : '—' }}
+            </div>
+            @if (book.myRating !== null) {
+              <span class="book-card__my-rating" title="Tu calificación">
+                <i class="fa-solid fa-bookmark"></i> {{ book.myRating }}/5
+              </span>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+}
+
+<!-- Modal detalle / calificar -->
+@if (selectedBook(); as book) {
+  <div class="modal-backdrop" (click)="closeBook()">
+    <div class="modal-card" (click)="$event.stopPropagation()" role="dialog" [attr.aria-label]="book.title" aria-modal="true">
+      <div class="book-detail" style="position:relative">
+        <button type="button" class="modal-card__close" (click)="closeBook()" aria-label="Cerrar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="book-detail__cover">
+          @if (resolveImage(book)) {
+            <img [src]="resolveImage(book)" [alt]="book.title" />
+          } @else {
+            <i class="fa-solid fa-book-open"></i>
+          }
+        </div>
+
+        <div>
+          <h2 class="book-detail__title">{{ book.title }}</h2>
+          <p class="book-detail__authors">{{ book.authors }}</p>
+
+          <div class="book-detail__meta">
+            <span class="badge">{{ book.genre }}</span>
+            <span class="badge badge--neutral">{{ book.editorial }}</span>
+          </div>
+
+          <p class="book-detail__synopsis">{{ book.synopsis }}</p>
+
+          <div class="book-detail__rating-box">
+            <span class="book-detail__rating-label">Tu calificación</span>
+            <app-star-rating
+              size="lg"
+              [value]="book.myRating ?? 0"
+              (valueChange)="onRatingChange($event)"
+            ></app-star-rating>
+            @if (book.myRating !== null) {
+              <p class="book-detail__rating-feedback">
+                <i class="fa-solid fa-circle-check"></i>
+                {{ ratingLabel(book.myRating) }}
+              </p>
+            }
+          </div>
+
+          @if (book.averageRating !== null) {
+            <p style="margin-top:0.85rem; font-size:0.82rem; color:var(--color-ink-soft)">
+              <i class="fa-solid fa-star" style="color:var(--color-accent)"></i>
+              Promedio global: <strong>{{ book.averageRating | number:'1.1-1' }}</strong>
+              ({{ book.ratingCount }} {{ book.ratingCount === 1 ? 'calificación' : 'calificaciones' }})
+            </p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}
